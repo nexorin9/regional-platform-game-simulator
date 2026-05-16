@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "regional_platform_game_simulator"
+version = "0.1.0"
+description = "区域平台数据博弈透明度预测器 - 仿真区域平台从高透明到低透明的动态演化过程"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [
+    {name = "ChaosForge", email = "chaosforge@example.com"}
+]
+keywords = ["hospital", "game-theory", "simulation", "regional-platform", "transparency"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Healthcare Industry",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+]
+dependencies = [
+    "numpy>=1.24.0",
+    "networkx>=3.1",
+    "matplotlib>=3.7.0",
+    "rich>=13.0.0",
+    "pyyaml>=6.0",
+]
+
+[project.scripts]
+regional-game = "regional_platform_game_simulator.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/chaosforge/regional-platform-game-simulator"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"*" = ["*.json", "*.yaml"]
